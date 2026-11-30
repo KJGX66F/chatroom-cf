@@ -1,6 +1,6 @@
 # chatroom-cf
 
-**你敢信！无需服务器，0成本，纯小白，仅3步！也能拥有超越微信的专属聊天软件！全平台通用！数据掌握在自己手中，再也不用担心聊天记录被偷看！都在README**
+**你敢信！无需服务器，0成本，纯小白，仅3步！也能拥有超越微信的专属聊天软件！全平台通用！数据掌握在自己手中，再也不用担心聊天记录被偷看！**
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/KJGX66F/chatroom-cf)
 
