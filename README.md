@@ -1,6 +1,8 @@
 # chatroom-cf
 
-实时聊天室的 Cloudflare 版：与 Belmo 版（Node.js + ws）功能完全一致，前端页面原样复用，服务端改写为 Cloudflare Worker + Durable Objects。部署方法见《部署教程.md》（3 步，全程免费、免绑卡）。
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/KJGX66F/chatroom-cf)
+
+实时聊天室的 Cloudflare 版：与 Belmo 版（Node.js + ws）功能完全一致，前端页面原样复用，服务端改写为 Cloudflare Worker + Durable Objects。点上面的按钮即可一键部署，详细步骤见《部署教程.md》（3 步，全程点鼠标、免费、免绑卡）。
 
 ## 架构
 
