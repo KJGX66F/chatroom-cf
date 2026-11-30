@@ -1,0 +1,23 @@
+name = "belmo-chatroom-cf"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# 静态页面（public/ 目录原样托管）
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Durable Object（聊天室主体 + SQLite 存储，免费计划可用，免绑卡）
+[[durable_objects.bindings]]
+name = "CHAT"
+class_name = "ChatRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom"]
+
+# 站长密码（可选）：留空 = 公开访问；填了之后没密码进不了任何房间
+# 也可以部署后在 Cloudflare 控制台的 Worker 设置里改这个变量
+[vars]
+SITE_PASSWORD = ""
