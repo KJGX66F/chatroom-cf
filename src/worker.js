@@ -587,7 +587,9 @@ export class ChatRoom {
         .filter(([, r]) => siteOwner || myTokens.has(r.ownerToken))
         .sort(([na, ra], [nb, rb]) => (this.membersOf(nb).length - this.membersOf(na).length) || ((rb.lastActive || 0) - (ra.lastActive || 0)))
         .map(([n, r]) => ({ name: n, count: this.membersOf(n).length, locked: !!r.passwordHash, encrypted: !!r.encrypted }));
-      this.send(ws, { type: 'roomList', rooms: list, siteOwner });
+      // 客人本地记录的进过房间：只回还存在的（已删除/过期的前端会清掉不再显示）
+      const alive = (Array.isArray(msg.recent) ? msg.recent.slice(0, 20).map(String) : []).filter(n => this.rooms.has(n));
+      this.send(ws, { type: 'roomList', rooms: list, siteOwner, alive });
       return;
     }
 
