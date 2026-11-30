@@ -580,11 +580,11 @@ export class ChatRoom {
     if (msg.type === 'rooms') {
       if (!a.authed) return;
       await this.sweepExpiredRooms();
-      // 房间列表可见范围：没加密的房间公开，所有人可见；加密房间隐藏，只给站长和房主（凭 ownerToken）看
+      // 房间列表可见范围：站长看全部；房主凭 ownerToken 看自己建的；客人服务端不给列表，靠前端本地记录合并自己进过的房间
       const siteOwner = a.authVia === 'site';
       const myTokens = new Set(Array.isArray(msg.ownerTokens) ? msg.ownerTokens.slice(0, 100).map(String) : []);
       const list = [...this.rooms.entries()]
-        .filter(([, r]) => !r.encrypted || siteOwner || myTokens.has(r.ownerToken))
+        .filter(([, r]) => siteOwner || myTokens.has(r.ownerToken))
         .sort(([na, ra], [nb, rb]) => (this.membersOf(nb).length - this.membersOf(na).length) || ((rb.lastActive || 0) - (ra.lastActive || 0)))
         .map(([n, r]) => ({ name: n, count: this.membersOf(n).length, locked: !!r.passwordHash, encrypted: !!r.encrypted }));
       this.send(ws, { type: 'roomList', rooms: list, siteOwner });
