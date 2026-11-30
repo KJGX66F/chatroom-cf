@@ -1,4 +1,4 @@
-# belmo-chatroom-cf
+# chatroom-cf
 
 实时聊天室的 Cloudflare 版：与 Belmo 版（Node.js + ws）功能完全一致，前端页面原样复用，服务端改写为 Cloudflare Worker + Durable Objects。部署方法见《部署教程.md》（3 步，全程免费、免绑卡）。
 
