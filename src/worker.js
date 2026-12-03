@@ -593,6 +593,21 @@ export class ChatRoom {
       return;
     }
 
+    if (msg.type === 'resetRoomPassword') {
+      // 站长重置任意房间密码（忘了房间密码时用；仅站点密码登录可操作，不需要先进入该房间）
+      if (a.authVia !== 'site') return;
+      const rn = String(msg.room || '').trim().slice(0, MAX_ROOM);
+      const target = this.rooms.get(rn);
+      if (!target) { this.send(ws, { type: 'error', message: '房间不存在' }); return; }
+      const pw = String(msg.password || '').trim().slice(0, MAX_PASSWORD);
+      target.passwordHash = pw ? await sha256Hex(pw) : null;
+      target.passwordPlain = pw || null;
+      await this.persistRoom(rn);
+      this.send(ws, { type: 'roomPasswordReset', room: rn, password: pw });
+      this.roomBroadcast(rn, { type: 'system', text: pw ? '站长重置了房间密码' : '站长取消了房间密码（房间已解锁）', count: this.membersOf(rn).length });
+      return;
+    }
+
     if (!a.room) return;
     const roomName = a.room;
     const room = this.rooms.get(roomName);
